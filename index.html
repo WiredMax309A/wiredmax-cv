@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max Wang — 309A Licensed Electrician · Markham, Ontario</title>
+<meta name="description" content="Max Wang (WiredMax), a 309A Red Seal licensed electrician in Ontario who also builds apps for the trades: Sparky, GeoCue, KeyLines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z' fill='%23ffb020'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1220; --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09); --text:#eef2f8; --muted:#9aa7bd;
+    --amber:#ffb020; --amber2:#ff7a1a; --cyan:#38e1ff; --green:#3ddc97;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  .backdrop{position:fixed;inset:0;z-index:-2;
+    background:radial-gradient(900px 500px at 85% -10%,rgba(255,176,32,.16),transparent 60%),
+               radial-gradient(800px 520px at -10% 30%,rgba(56,225,255,.10),transparent 60%),
+               linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+  .grid{position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.15rem}
+  .logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(255,176,32,.55))}
+  .logo span{color:var(--amber)}
+  nav{display:flex;gap:10px;align-items:center}
+  .lang-btn,.print-btn{background:var(--card);border:1px solid var(--line);color:var(--text);
+    padding:7px 16px;border-radius:999px;cursor:pointer;font-size:.88rem;transition:.2s}
+  .lang-btn:hover,.print-btn:hover{border-color:var(--amber);color:var(--amber)}
+  .hero{padding:64px 0 30px}
+  .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(255,176,32,.4);border-radius:999px;
+    color:var(--amber);font-size:.85rem;letter-spacing:.06em;background:rgba(255,176,32,.07)}
+  h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.1;font-weight:850;margin:24px 0 10px}
+  h1 .grad{background:linear-gradient(92deg,var(--amber),var(--amber2) 55%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:1.25rem;font-weight:650;color:#d7e0ef}
+  .hero p{max-width:680px;color:var(--muted);margin-top:16px;font-size:1.05rem}
+  .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:700;text-decoration:none;transition:.2s}
+  .btn-primary{background:linear-gradient(92deg,var(--amber),var(--amber2));color:#1a1205;
+    box-shadow:0 8px 28px rgba(255,150,20,.35)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  section{margin-top:64px}
+  h2{font-size:1.55rem;font-weight:800;margin-bottom:6px}
+  h2::after{content:"";display:block;width:52px;height:3px;border-radius:2px;margin-top:10px;
+    background:linear-gradient(90deg,var(--amber),var(--amber2))}
+  .sub{color:var(--muted);margin:12px 0 26px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,176,32,.45)}
+  .card .icon{font-size:1.8rem;margin-bottom:12px}
+  .card h3{font-size:1.12rem;font-weight:750;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .timeline{border-left:2px solid rgba(255,176,32,.35);margin-left:8px;padding-left:28px}
+  .t-item{position:relative;padding-bottom:26px}
+  .t-item:last-child{padding-bottom:4px}
+  .t-item::before{content:"";position:absolute;left:-35px;top:7px;width:12px;height:12px;border-radius:50%;
+    background:var(--amber);box-shadow:0 0 12px rgba(255,176,32,.7)}
+  .t-date{color:var(--amber);font-weight:700;font-size:.9rem;letter-spacing:.04em}
+  .t-item h3{font-size:1.08rem;font-weight:750;margin:2px 0 4px}
+  .t-item p{color:var(--muted);font-size:.95rem;max-width:640px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.92rem}
+  .chip b{color:var(--amber);font-weight:700}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:38px 34px;text-align:center}
+  .contact p{color:var(--muted);max-width:560px;margin:10px auto 24px}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:52px 0 38px}
+  footer a{color:var(--amber);text-decoration:none}
+  @media(max-width:560px){.hero{padding:42px 0 20px}.contact{padding:30px 20px}}
+  @media print{
+    .backdrop,.grid,nav,.cta,footer{display:none!important}
+    body{background:#fff;color:#111}
+    .card,.contact{background:#fff;border-color:#ddd}
+    .hero p,.card p,.t-item p,.sub,.contact p{color:#444}
+    h1 .grad{color:#111;-webkit-text-fill-color:#111}
+    .badge{color:#111;border-color:#999;background:#fff}
+    section{margin-top:34px}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="grid"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 100 100"><path d="M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z" fill="#ffb020"/></svg>
+      Wired<span>Max</span>
+    </div>
+    <nav>
+      <button class="print-btn" onclick="window.print()" data-zh="🖨 打印简历" data-en="🖨 Print CV">🖨 打印简历</button>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge" data-zh="⚡ 安省 309A Red Seal 持证电工 · Markham, Ontario"
+          data-en="⚡ 309A Red Seal Licensed Electrician · Markham, Ontario">⚡ 安省 309A Red Seal 持证电工 · Markham, Ontario</span>
+    <h1>Max <span class="grad">Wang</span></h1>
+    <div class="role" data-zh="白天接线，晚上写代码。" data-en="I wire buildings by day and write code by night.">白天接线，晚上写代码。</div>
+    <p data-zh="我是安省持证电工，也是一名独立开发者。工地上遇到的麻烦，我习惯自己动手解决——材料清单记不住，就做一个语音清单 App；出门总忘东西，就做一个地理围栏提醒。电工的手艺加上程序员的工具箱，是我干活的方式。"
+       data-en="I'm a licensed electrician in Ontario and an independent app developer. When something on site annoys me, I build the fix — material lists I couldn't track became a voice-to-list app; things I kept forgetting became a geofence reminder. An electrician's hands plus a programmer's toolbox is how I work.">
+       我是安省持证电工，也是一名独立开发者。工地上遇到的麻烦，我习惯自己动手解决——材料清单记不住，就做一个语音清单 App；出门总忘东西，就做一个地理围栏提醒。电工的手艺加上程序员的工具箱，是我干活的方式。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://app.wiredmax.cv" data-zh="看看我做的 App →" data-en="See my apps →">看看我做的 App →</a>
+      <a class="btn btn-ghost" href="https://github.com/WiredMax309A" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-zh="我做什么" data-en="What I Do">我做什么</h2>
+    <p class="sub" data-zh="三条线，同一个脑子。" data-en="Three threads, one brain.">三条线，同一个脑子。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🔌</div>
+        <h3 data-zh="电气施工" data-en="Electrical Work">电气施工</h3>
+        <p data-zh="309A 持证电工，熟悉安省电气规范（OESC / CEC）。干活讲究一次到位、查规范有依据、安全不打折。"
+           data-en="309A licensed electrician, at home in the Ontario Electrical Safety Code (OESC / CEC). I work to code, cite the rule, and never shortcut safety.">
+           309A 持证电工，熟悉安省电气规范（OESC / CEC）。干活讲究一次到位、查规范有依据、安全不打折。</p>
+      </div>
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3 data-zh="App 开发" data-en="App Development">App 开发</h3>
+        <p data-zh="Flutter / Kotlin 独立开发，产品从想法到上架全流程自己走。专做解决真实问题的工具型 App。"
+           data-en="Independent Flutter / Kotlin developer, end to end from idea to release. I build utility apps that solve real problems.">
+           Flutter / Kotlin 独立开发，产品从想法到上架全流程自己走。专做解决真实问题的工具型 App。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛠️</div>
+        <h3 data-zh="动手制造" data-en="Making Things">动手制造</h3>
+        <p data-zh="3D 打印与 CAD 建模，家里的工作台就是小型车间。能自己做的零件，不买现成的。"
+           data-en="3D printing and CAD modelling — my home workbench is a small workshop. If I can make the part myself, I don't buy it.">
+           3D 打印与 CAD 建模，家里的工作台就是小型车间。能自己做的零件，不买现成的。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-zh="经历" data-en="Timeline">经历</h2>
+    <p class="sub" data-zh="一步一个脚印。" data-en="One step at a time.">一步一个脚印。</p>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2024.11</div>
+        <h3 data-zh="通过 309A 电工考试" data-en="Passed the 309A licensing exam">通过 309A 电工考试</h3>
+        <p data-zh="安省建筑与维护电工（309A）执照考试一次通过。" data-en="Passed Ontario's Construction &amp; Maintenance Electrician (309A) exam.">安省建筑与维护电工（309A）执照考试一次通过。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2025.01</div>
+        <h3 data-zh="取得 309A Red Seal 证书" data-en="309A Red Seal certificate issued">取得 309A Red Seal 证书</h3>
+        <p data-zh="正式成为持证电工，Red Seal 全加拿大通用。" data-en="Officially a licensed electrician, Red Seal endorsed across Canada.">正式成为持证电工，Red Seal 全加拿大通用。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date" data-zh="2025.10 — 至今" data-en="2025.10 — Present">2025.10 — 至今</div>
+        <h3 data-zh="持证电工 · 安省" data-en="Licensed Electrician · Ontario">持证电工 · 安省</h3>
+        <p data-zh="在一线做电气施工，同时把工地经验做成 App——Sparky 已在团队内测。"
+           data-en="Working on the tools in Ontario, and turning site experience into apps — Sparky is already in team beta.">
+           在一线做电气施工，同时把工地经验做成 App——Sparky 已在团队内测。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date" data-zh="下一个目标" data-en="Next milestone">下一个目标</div>
+        <h3 data-zh="Master Electrician 牌照" data-en="Master Electrician licence">Master Electrician 牌照</h3>
+        <p data-zh="积累持证经验中，目标考取安省 Master Electrician 牌照。" data-en="Building licensed experience toward Ontario's Master Electrician licence.">积累持证经验中，目标考取安省 Master Electrician 牌照。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-zh="工具箱" data-en="Toolbox">工具箱</h2>
+    <p class="sub" data-zh="手边的家伙什。" data-en="What's in the bag.">手边的家伙什。</p>
+    <div class="skills">
+      <span class="chip"><b>309A</b> Red Seal</span>
+      <span class="chip">OESC / CEC</span>
+      <span class="chip">Flutter · Dart</span>
+      <span class="chip">Kotlin · Wear OS</span>
+      <span class="chip">Supabase</span>
+      <span class="chip" data-zh="3D 打印 · CAD" data-en="3D Printing · CAD">3D 打印 · CAD</span>
+      <span class="chip" data-zh="中英双语" data-en="Chinese / English">中英双语</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="contact">
+      <h2 style="text-align:center" data-zh="找我" data-en="Get in Touch">找我</h2>
+      <p data-zh="聊电工、聊 App、聊合作，都欢迎。我的作品在 app.wiredmax.cv，代码在 GitHub。"
+         data-en="Electrical work, apps, or collaboration — all welcome. My apps live at app.wiredmax.cv, code on GitHub.">
+         聊电工、聊 App、聊合作，都欢迎。我的作品在 app.wiredmax.cv，代码在 GitHub。</p>
+      <div class="cta" style="justify-content:center;margin-top:0">
+        <a class="btn btn-primary" href="https://app.wiredmax.cv">app.wiredmax.cv</a>
+        <a class="btn btn-ghost" href="https://github.com/WiredMax309A" target="_blank" rel="noopener">GitHub · WiredMax309A</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Max Wang · wiredmax.cv ·
+    <a href="https://app.wiredmax.cv" data-zh="我的 App" data-en="My Apps">我的 App</a>
+  </footer>
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let lang = 'zh';
+  function toggleLang(){
+    lang = (lang === 'zh') ? 'en' : 'zh';
+    document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = el.dataset[lang]; });
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+    document.getElementById('langBtn').textContent = (lang === 'zh') ? 'EN' : '中文';
+  }
+</script>
+</body>
+</html>
